@@ -13,6 +13,7 @@ const ACTION_OPTIONS = [
   { value: 'referral', label: 'Patient Referral', points: 10 },
   { value: 'facebook', label: 'Facebook Follow', points: 1 },
   { value: 'instagram', label: 'Instagram Follow', points: 1 },
+  { value: 'youtube', label: 'YouTube Subscribe', points: 1 },
   { value: 'review', label: 'Google Review', points: 5 },
 ]
 

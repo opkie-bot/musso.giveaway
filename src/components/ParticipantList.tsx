@@ -17,6 +17,7 @@ interface ParticipantListProps {
 const ACTION_LABELS: Record<ActionType, string> = {
   facebook: 'FB',
   instagram: 'IG',
+  youtube: 'YT',
   review: 'Review',
   referral: 'Referral',
 }
@@ -24,6 +25,7 @@ const ACTION_LABELS: Record<ActionType, string> = {
 const ACTION_COLORS: Record<ActionType, string> = {
   facebook: 'bg-blue-100 text-blue-700',
   instagram: 'bg-pink-100 text-pink-700',
+  youtube: 'bg-red-100 text-red-700',
   review: 'bg-yellow-100 text-yellow-700',
   referral: 'bg-green-100 text-green-700',
 }
@@ -32,6 +34,7 @@ function getActionCounts(entries: Entry[]): Record<ActionType, number> {
   const counts: Record<ActionType, number> = {
     facebook: 0,
     instagram: 0,
+    youtube: 0,
     review: 0,
     referral: 0,
   }

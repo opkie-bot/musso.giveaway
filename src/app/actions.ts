@@ -8,6 +8,7 @@ import { redirect } from 'next/navigation'
 const POINTS_MAP: Record<ActionType, number> = {
   facebook: 1,
   instagram: 1,
+  youtube: 1,
   review: 5,
   referral: 10,
 }

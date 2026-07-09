@@ -1,4 +1,4 @@
-export type ActionType = 'facebook' | 'instagram' | 'review' | 'referral'
+export type ActionType = 'facebook' | 'instagram' | 'youtube' | 'review' | 'referral'
 
 export interface Patient {
   id: string
