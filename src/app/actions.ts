@@ -478,6 +478,36 @@ export async function getParticipantSummary(): Promise<Array<{ patient: Patient;
   return Array.from(patientMap.values()).sort((a, b) => b.totalPoints - a.totalPoints)
 }
 
+// Get action counts for active giveaway
+export async function getActionCounts(): Promise<Record<ActionType, number>> {
+  const counts: Record<ActionType, number> = {
+    facebook: 0,
+    instagram: 0,
+    youtube: 0,
+    review: 0,
+    referral: 0,
+  }
+
+  const giveaway = await getActiveGiveaway()
+  if (!giveaway) return counts
+
+  const { data: entries } = await supabase
+    .from('entries')
+    .select('action_type')
+    .eq('giveaway_id', giveaway.id)
+
+  if (!entries) return counts
+
+  for (const entry of entries) {
+    const actionType = entry.action_type as ActionType
+    if (actionType in counts) {
+      counts[actionType]++
+    }
+  }
+
+  return counts
+}
+
 // Admin: Search patients by name
 export async function searchPatients(query: string): Promise<Patient[]> {
   if (!query || query.length < 2) return []

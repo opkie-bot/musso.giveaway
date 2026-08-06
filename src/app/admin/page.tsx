@@ -1,4 +1,4 @@
-import { isAdminAuthenticated, getAllGiveaways, getActiveGiveaway, getParticipantSummary, logoutAdmin, getGiveawayImages } from '@/app/actions'
+import { isAdminAuthenticated, getAllGiveaways, getActiveGiveaway, getParticipantSummary, logoutAdmin, getGiveawayImages, getActionCounts } from '@/app/actions'
 import AdminLoginForm from '@/components/AdminLoginForm'
 import GiveawayForm from '@/components/GiveawayForm'
 import GiveawayList from '@/components/GiveawayList'
@@ -44,6 +44,7 @@ export default async function AdminPage() {
   const activeGiveaway = await getActiveGiveaway()
   const participants = await getParticipantSummary()
   const activeGiveawayImages = activeGiveaway ? await getGiveawayImages(activeGiveaway.id) : []
+  const actionCounts = await getActionCounts()
 
   return (
     <main className="flex-1 px-4 py-6">
@@ -72,6 +73,7 @@ export default async function AdminPage() {
               <ActiveGiveawayCard
                 giveaway={activeGiveaway}
                 participantCount={participants.length}
+                actionCounts={actionCounts}
               />
             ) : (
               <div className="bg-yellow-50 border border-yellow-200 rounded-2xl p-6 text-center">

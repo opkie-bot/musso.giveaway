@@ -2,16 +2,17 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import type { Giveaway } from '@/types/database'
+import type { Giveaway, ActionType } from '@/types/database'
 import GiveawayEditForm from './GiveawayEditForm'
 import { resetGiveawayEntries } from '@/app/actions'
 
 interface ActiveGiveawayCardProps {
   giveaway: Giveaway
   participantCount: number
+  actionCounts: Record<ActionType, number>
 }
 
-export default function ActiveGiveawayCard({ giveaway, participantCount }: ActiveGiveawayCardProps) {
+export default function ActiveGiveawayCard({ giveaway, participantCount, actionCounts }: ActiveGiveawayCardProps) {
   const [isEditing, setIsEditing] = useState(false)
   const [isResetting, setIsResetting] = useState(false)
   const [confirmReset, setConfirmReset] = useState(false)
@@ -70,11 +71,12 @@ export default function ActiveGiveawayCard({ giveaway, participantCount }: Activ
             {new Date(giveaway.start_date).toLocaleDateString()} - {new Date(giveaway.end_date).toLocaleDateString()}
           </div>
 
-          <div className="pt-4 border-t border-green-400/30 flex items-end justify-between">
-            <div>
-              <div className="text-3xl font-bold tracking-tight">{participantCount}</div>
-              <div className="text-green-200/80 text-sm">Total Participants</div>
-            </div>
+          <div className="pt-4 border-t border-green-400/30">
+            <div className="flex items-end justify-between mb-4">
+              <div>
+                <div className="text-3xl font-bold tracking-tight">{participantCount}</div>
+                <div className="text-green-200/80 text-sm">Total Participants</div>
+              </div>
 
             {/* Reset Button */}
             {confirmReset ? (
@@ -105,6 +107,31 @@ export default function ActiveGiveawayCard({ giveaway, participantCount }: Activ
                 Reset Entries
               </button>
             )}
+            </div>
+
+            {/* Action Counts */}
+            <div className="grid grid-cols-5 gap-2">
+              <div className="bg-white/10 rounded-lg p-2 text-center">
+                <div className="text-lg font-bold">{actionCounts.facebook}</div>
+                <div className="text-[10px] text-green-200/70">Facebook</div>
+              </div>
+              <div className="bg-white/10 rounded-lg p-2 text-center">
+                <div className="text-lg font-bold">{actionCounts.instagram}</div>
+                <div className="text-[10px] text-green-200/70">Instagram</div>
+              </div>
+              <div className="bg-white/10 rounded-lg p-2 text-center">
+                <div className="text-lg font-bold">{actionCounts.youtube}</div>
+                <div className="text-[10px] text-green-200/70">YouTube</div>
+              </div>
+              <div className="bg-white/10 rounded-lg p-2 text-center">
+                <div className="text-lg font-bold">{actionCounts.review}</div>
+                <div className="text-[10px] text-green-200/70">Reviews</div>
+              </div>
+              <div className="bg-white/10 rounded-lg p-2 text-center">
+                <div className="text-lg font-bold">{actionCounts.referral}</div>
+                <div className="text-[10px] text-green-200/70">Referrals</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

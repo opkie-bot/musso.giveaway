@@ -188,7 +188,7 @@ export default async function DashboardPage() {
               actionType="youtube"
               label="Subscribe on YouTube"
               points={1}
-              url="https://www.youtube.com/@mussofamilydentistry9481"
+              url="https://www.youtube.com/@MussoFamilyDentistry"
               isClaimed={claimedActions.has('youtube')}
               icon={
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
