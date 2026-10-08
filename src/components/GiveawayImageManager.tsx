@@ -16,6 +16,9 @@ const PRESET_IMAGES = [
   { url: '/prizes/prize-2.png', label: 'Cooler Cart' },
   { url: '/prizes/prize-3.png', label: 'Cooler with Drinks' },
   { url: '/prizes/prize-4.png', label: 'Outdoor Cooler' },
+  { url: '/prizes/prize-5.png', label: 'Samsung TV 1' },
+  { url: '/prizes/prize-6.png', label: 'Samsung TV 2' },
+  { url: '/prizes/prize-7.png', label: 'Samsung TV 3' },
 ]
 
 export default function GiveawayImageManager({ giveaway, images }: GiveawayImageManagerProps) {
@@ -123,6 +126,9 @@ export default function GiveawayImageManager({ giveaway, images }: GiveawayImage
       {/* Custom URL */}
       <div>
         <h4 className="text-sm font-medium text-gray-700 mb-2">Or Add Custom Image URL</h4>
+        <p className="text-xs text-gray-500 mb-2">
+          Paste a direct link to any image on the web. Tip: Right-click an image online and select &quot;Copy image address&quot; to get the URL.
+        </p>
         <div className="flex gap-2">
           <input
             type="url"
